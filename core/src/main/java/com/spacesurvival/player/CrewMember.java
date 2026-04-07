@@ -160,6 +160,7 @@ public class CrewMember {
     public int getMaxHealth() { return maxHealth; }
     public boolean isAlive() { return isAlive; }
     public int getActionPoints() { return actionPoints; }
+    public void setActionPoints(int actionPoints) { this.actionPoints = actionPoints; }
     
     public void setHunger(int hunger) { this.hunger = hunger; }
     public void setThirst(int thirst) { this.thirst = thirst; }
