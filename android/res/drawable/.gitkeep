@@ -1,0 +1,7 @@
+# Android Drawable Resources
+
+Place Android launcher icons here:
+
+- `ic_launcher.png` - App launcher icon (48x48, 72x72, 96x96 for different densities)
+
+For the demo, you can use any placeholder image.

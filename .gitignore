@@ -1,0 +1,42 @@
+# Gradle
+.gradle/
+build/
+*/build/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local config
+local.properties
+
+# Android
+*/gen/
+*/bin/
+*/out/
+android/bin/
+android/gen/
+android/out/
+
+# Assets (keep empty directories)
+assets/*
+!assets/.gitkeep
+
+# Compiled files
+*.class
+*.jar
+*.apk
+*.aab

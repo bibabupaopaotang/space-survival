@@ -1,0 +1,72 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
+        google()
+    }
+}
+
+allprojects {
+    apply plugin: 'eclipse'
+    apply plugin: 'idea'
+    
+    version = '0.1.0'
+    
+    ext {
+        appName = 'SpaceSurvival'
+        gdxVersion = '1.11.0'
+        roboVMVersion = '2.3.16'
+        aiVersion = '1.8.2'
+    }
+    
+    repositories {
+        mavenCentral()
+        maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
+        maven { url 'https://oss.sonatype.org/content/repositories/releases/' }
+        maven { url 'https://teavm.org/maven/repository/' }
+        google()
+    }
+}
+
+project(':desktop') {
+    apply plugin: 'java-library'
+    
+    dependencies {
+        implementation project(':core')
+        implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+        implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    }
+    
+    sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+}
+
+project(':core') {
+    apply plugin: 'java-library'
+    
+    dependencies {
+        api "com.badlogicgames.gdx:gdx:$gdxVersion"
+    }
+    
+    sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+}
+
+project(':android') {
+    apply plugin: 'android'
+    
+    configurations { natives }
+    
+    dependencies {
+        implementation project(':core')
+        implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
+        natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-armeabi-v7a"
+        natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-arm64-v8a"
+        natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86"
+        natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86_64"
+    }
+}
+
+tasks.eclipse.doLast {
+    delete '.project'
+}

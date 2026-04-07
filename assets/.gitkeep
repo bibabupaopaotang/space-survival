@@ -1,0 +1,14 @@
+# Assets Directory
+
+Place your game assets here:
+
+- `img/` - Images and textures
+- `audio/` - Sound effects and music
+- `fonts/` - Custom fonts
+- `data/` - JSON data files
+
+## Required files for the demo:
+
+- `img/icon.png` - Application icon (64x64)
+- `img/card_bg.png` - Card background texture
+- `img/portrait_*.png` - Crew member portraits
